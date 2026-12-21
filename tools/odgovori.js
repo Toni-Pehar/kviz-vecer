@@ -1,5 +1,5 @@
-// Generates one Markdown answer sheet per round from a night's pitanja.js.
-// Usage: node tools/odgovori.js 1   ->  writes nights/1/answers/*.md
+// Generates one Markdown answer sheet with all rounds from a night's pitanja.js.
+// Usage: node tools/odgovori.js 1   ->  writes nights/1/answers/odgovori.md
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -13,8 +13,6 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, 'pitanja.js'), 'utf8') + ';this.KVIZ=KVIZ;', ctx);
 const { KVIZ } = ctx;
 
-const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj').replace(/Đ/g, 'Dj')
-  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const km = n => n.toFixed(2).replace('.', ',') + ' KM';
 
 // One answer block per slide type. n = question number within the round.
@@ -33,11 +31,20 @@ const out = path.join(dir, 'answers');
 fs.mkdirSync(out, { recursive: true });
 for (const f of fs.readdirSync(out)) if (f.endsWith('.md')) fs.unlinkSync(path.join(out, f));
 
+// GitHub heading anchor: lowercase, drop punctuation, spaces -> hyphens.
+const anchor = h => h.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replace(/ /g, '-');
+
+const sections = [], toc = [];
 KVIZ.runde.forEach((r, i) => {
   let n = 0;
   const lines = r.slajdovi.filter(q => fmt[q.tip]).map(q => fmt[q.tip](q, ++n));
   if (!lines.length) return;
-  const file = `${String(i + 1).padStart(2, '0')}-${slug(r.naziv)}.md`;
-  fs.writeFileSync(path.join(out, file), `# ${i + 1}. ${r.naziv}\n\n${lines.join('\n\n')}\n`);
-  console.log('wrote', path.join('nights', night, 'answers', file));
+  const h = `${i + 1}. ${r.naziv}`;
+  toc.push(`- [${h}](#${anchor(h)})`);
+  sections.push(`## ${h}\n\n${lines.join('\n\n')}`);
 });
+
+const file = path.join(out, 'odgovori.md');
+const title = `# ${KVIZ.naziv || 'Game Night'}: odgovori`;
+fs.writeFileSync(file, `${title}\n\n${toc.join('\n')}\n\n${sections.join('\n\n---\n\n')}\n`);
+console.log('wrote', path.relative(path.join(__dirname, '..'), file));
