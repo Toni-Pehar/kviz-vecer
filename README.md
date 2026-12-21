@@ -19,7 +19,7 @@ nights/
     index.html        page (links to ../../engine/)
     pitanja.js        night name, rounds, questions, answers
     img/              question images
-    answers/          answer sheet per round (generated)
+    answers/          odgovori.md: all answers in one file (generated)
 tools/odgovori.js     generates answers/ from pitanja.js
 ```
 
@@ -36,7 +36,7 @@ Each night keeps its own saved scores and image overrides in the browser, based 
 
 ## Answer sheets
 
-`nights/N/answers/` has one Markdown file per round with just the answers, handy on a phone during the quiz. They are generated from `pitanja.js`, so regenerate them after changing questions:
+`nights/N/answers/` has `odgovori.md`: every round's answers in one file, with a clickable round list at the top, handy on a phone during the quiz. It is generated from `pitanja.js`, so regenerate it after changing questions:
 
 ```
 node tools/odgovori.js 1
