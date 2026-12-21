@@ -69,6 +69,19 @@ const V={
    <div style="display:flex;flex-direction:column;gap:12px"><div class="ptab">${S.teams.map(row).join('')}</div>
    ${done?'':past?`<div class="bar"><button class="gol" data-act="shot" data-g="1">${past.g?'GOL ✓':'Promijeni u GOL'}</button><button class="mis" data-act="shot" data-g="0">${past.g?'Promijeni u PROMAŠAJ':'PROMAŠAJ ✓'}</button></div><div class="bar"><button data-act="pnow">Idi na trenutni penal</button></div>`:`<div class="bar"><button data-act="reveal">${m.rev?'Sakrij odgovor':'Pokaži odgovor'} (Space)</button></div><div class="bar"><button class="gol" data-act="shot" data-g="1">GOL (G)</button><button class="mis" data-act="shot" data-g="0">PROMAŠAJ (M)</button></div>`}
    <div class="bar"><button data-act="undo" ${k?'':'disabled'}>Poništi zadnji (U)</button></div><div class="mark">← → kreću se kroz penale. Gol donosi 2 boda timu u tabeli.</div></div></div></div>`},
+ /* Pointless: numbered hidden answers; opening one counts its score down from 100. */
+ pointless(q,m){const o=m.open||[];return`<div class="slide"><div class="q">${esc(q.p)}</div><div class="pts">${q.odgovori.map(([x,s],i)=>{const op=o.includes(i),an=op&&m.anim===i;return`<button class="pslot ${op?'open':''} ${op&&s===0?'zero':''}" data-act="pslot" data-i="${i}"><i>${i+1}</i>${op?`<span>${esc(x)}</span><b ${an?`data-count="${s}"`:''}>${an?100:s===0?'POINTLESS':s}</b>`:''}</button>`}).join('')}</div>
+   <div class="bar"><button class="main" data-act="reveal">Otkrij sve</button><button data-act="hideall">Sakrij sve</button></div><div class="mark">Broj = koliko je od 100 ljudi dalo taj odgovor. Manje je bolje, 0 = POINTLESS.${q.izvor?' · '+esc(q.izvor):''}</div></div>`},
+ emoji(q,m){return`<div class="slide"><div class="q">${esc(q.kat||'Pogodi pojam')}</div><div class="emo">${esc(q.e)}</div><div class="bar">${m.rev?`<div class="ans reveal">${esc(q.odg)}</div>`:''}</div><div class="bar"><button class="main" data-act="reveal">${m.rev?'Sakrij odgovor':'Otkrij odgovor'}</button></div></div>`},
+ /* History time: scroll-snap year wheel; the chosen year is kept in m.y */
+ godina(q,m){const od=q.od??1400,dd=q.do??2026,y=m.y??=Math.round((od+dd)/2),ys=[];for(let i=od;i<=dd;i++)ys.push(i);const d=y-q.god;
+   return`<div class="slide"><div class="q">${esc(q.p)}</div><div class="pic yrs"><div class="wheelbox"><button class="wbtn" data-act="ystep" data-d="-1" aria-label="Godina ranije">▲</button><div class="wheel" data-od="${od}" tabindex="0">${ys.map(i=>`<div class="yr ${i===y?'on':''}">${i}</div>`).join('')}</div><button class="wbtn" data-act="ystep" data-d="1" aria-label="Godina kasnije">▼</button></div>
+   <div class="side">${m.rev?`<div class="ans reveal">${q.god}<div class="sub">Odabrano ${y} · ${d===0?'TAČNO!':`razlika ${Math.abs(d)} god.`}</div>${q.napomena?`<div class="sub">${esc(q.napomena)}</div>`:''}</div>`:'<div class="ans">????</div>'}
+   <button class="main" data-act="reveal">${m.rev?'Sakrij godinu':'Otkrij godinu'}</button><div class="mark">Okreći točak mišem, prstom ili strelicama ↑ ↓</div></div></div></div>`},
+ /* Ko to tamo peva: plays q.audio from q.od for a growing number of seconds */
+ pjesma(q,m){return`<div class="slide"><div class="q">Pjesma ${S.s+1}</div><div class="emo">🎵</div>
+   ${q.audio?`<div class="bar">${[2,5,10,30].map(s=>`<button data-act="play" data-s="${s}">▶ ${s} s</button>`).join('')}<button data-act="stop">■ Stop</button></div>`:'<div class="bar"><div class="warn">Nema audio fajla: dodaj ga u audio/ i upiši putanju u pitanja.js</div></div>'}
+   <div class="bar">${m.rev?`<div class="ans reveal">${esc(q.izvodjac)}<div class="sub">${esc(q.naslov)}</div></div>`:''}</div><div class="bar"><button class="main" data-act="reveal">${m.rev?'Sakrij odgovor':'Otkrij odgovor'}</button></div></div>`},
  info(q){return`<div class="slide intro"><h1>${esc(q.naslov)}</h1><p>${esc(q.tekst)}</p></div>`},
  results(){const t=[...S.teams].sort((a,b)=>b.b-a.b),mx=Math.max(1,...t.map(x=>x.b));return`<div class="slide"><div class="q">Rezultati</div><div class="res">${t.map((x,i)=>`<div style="--tc:${x.c}"><span>${i+1}.</span><span>${esc(x.ime)}</span><s style="width:${Math.max(2,x.b/mx*100)}%"></s><span>${x.b}</span></div>`).join('')}</div><div class="bar"><button data-act="home">Nazad na meni</button></div></div>`}
 };
@@ -92,7 +105,18 @@ function html(){if(S.r==='res')return V.results();if(S.r<0)return V.home();const
 function paint(){const r=R[S.r];app.style.setProperty('--c',r?r.boja:'#1a1446');app.style.setProperty('--ink',r?inkOf(r):'#fff');app.style.setProperty('--soft',r&&r.tamno?'rgba(27,21,48,.14)':'rgba(255,255,255,.18)');
  $('chip').textContent=S.r==='res'?'Rezultati':r?`Runda ${S.r+1} · ${r.naziv}`:'Početak';
  $('dots').innerHTML=r?r.slajdovi.map((_,i)=>`<i class="${i<=S.s?'on':''}"></i>`).join(''):'';}
-function after(el){el.querySelectorAll('[data-img]').forEach(fillImg)}
+function after(el){el.querySelectorAll('[data-img]').forEach(fillImg);
+ /* Pointless: count the opened answer's score down from 100 */
+ el.querySelectorAll('[data-count]').forEach(b=>{const to=+b.dataset.count,t0=performance.now(),D=1600;
+   const f=now=>{const p=Math.min(1,(now-t0)/D),v=Math.round(100-(100-to)*(1-(1-p)**3));b.textContent=p<1?v:to===0?'POINTLESS':to;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ if(S.marks[key()]?.anim!=null)delete S.marks[key()].anim;
+ /* Year wheel: jump to the stored year, then keep m.y in sync while scrolling */
+ const w=el.querySelector('.wheel');if(w){const k=key(),od=+w.dataset.od,H=w.firstElementChild.getBoundingClientRect().height,m=S.marks[k];
+   w.scrollTop=(m.y-od)*H;
+   w.addEventListener('scroll',()=>{const i=Math.round(w.scrollTop/H),y=od+i;if(y===m.y)return;m.y=y;
+     w.querySelector('.on')?.classList.remove('on');w.children[i]?.classList.add('on');clearTimeout(w._t);w._t=setTimeout(save,300)},{passive:true})}}
+let au=null;
+const stopAudio=()=>{if(au){au.pause();clearTimeout(au._t)}};
 function show(dir,roundChange){const old=[...stage.children];const el=document.createElement('div');el.innerHTML=html();const s=el.firstElementChild;
  s.classList.add('enter',dir<0?'from-l':'from-r');
  const swap=()=>{paint();stage.append(s);after(s);old.forEach(o=>{o.classList.add('out',dir<0?'to-r':'to-l');setTimeout(()=>o.remove(),650)});requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('from-l','from-r')));setTimeout(()=>s.classList.remove('enter'),1500)};
@@ -100,7 +124,7 @@ function show(dir,roundChange){const old=[...stage.children];const el=document.c
    setTimeout(()=>{swap();app.style.transition='none';paint();void app.offsetWidth;app.style.transition='';w.style.transition='opacity .5s';w.style.opacity=0;setTimeout(()=>{w.style.transition='';w.classList.remove('go')},520)},700)}
  else swap();save()}
 function redraw(){const s=stage.lastElementChild;const el=document.createElement('div');el.innerHTML=html();const n=el.firstElementChild;if(s)s.replaceWith(n);else stage.append(n);after(n);paint();save()}
-function go(r,s,dir){const rc=r!==S.r;S.r=r;S.s=s;show(dir,rc)}
+function go(r,s,dir){stopAudio();const rc=r!==S.r;S.r=r;S.s=s;show(dir,rc)}
 function pstep(d){const q=cur();if(q?.tip!=='penal'||busy)return false;const m=M();m.shots??=[];const k=m.shots.length,p=Math.min(m.pos??k,k),np=p+d;if(np<0||np>k)return false;m.pos=np;m.rev=false;redraw();return true}
 function next(){if(pstep(1))return;if(S.r==='res')return;if(S.r<0)return go(0,-1,1);const r=R[S.r];if(S.s<r.slajdovi.length-1)return go(S.r,S.s+1,1);if(S.r<R.length-1)return go(S.r+1,-1,1);go('res',0,1)}
 function prev(){if(pstep(-1))return;if(S.r==='res')return go(R.length-1,R[R.length-1].slajdovi.length-1,-1);if(S.r<0)return;if(S.s>-1)return go(S.r,S.s-1,-1);if(S.r>0)return go(S.r-1,R[S.r-1].slajdovi.length-1,-1);go(-1,-1,-1)}
@@ -113,7 +137,11 @@ const A={
  full:()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}},
  pick:b=>{const m=M(),i=+b.dataset.i;m.sel??=[];if(!m.sel.includes(i))m.sel.push(i);else m.sel=m.sel.filter(x=>x!==i);redraw()},
  cell:b=>{const m=M(),x=b.dataset.x;m.sel??=[];m.sel.includes(x)?m.sel=m.sel.filter(y=>y!==x):m.sel.push(x);redraw()},
- reveal:()=>{const q=cur(),m=M();if(!q)return;if(q.tip==='top10')m.open=q.stavke.map((_,i)=>i);else m.rev=!m.rev;redraw()},
+ reveal:()=>{const q=cur(),m=M();if(!q)return;if(q.tip==='top10')m.open=q.stavke.map((_,i)=>i);else if(q.tip==='pointless')m.open=q.odgovori.map((_,i)=>i);else m.rev=!m.rev;redraw()},
+ pslot:b=>{const m=M(),i=+b.dataset.i;m.open??=[];if(m.open.includes(i))m.open=m.open.filter(x=>x!==i);else{m.open.push(i);m.anim=i}redraw()},
+ ystep:b=>{const w=stage.lastElementChild.querySelector('.wheel');if(!w)return;const H=w.firstElementChild.getBoundingClientRect().height;w.scrollBy({top:(+b.dataset.d)*H,behavior:'smooth'})},
+ play:b=>{const q=cur();if(!q?.audio)return;const src=new URL(q.audio,location.href).href;if(!au||au.src!==src)au=new Audio(src);stopAudio();au.currentTime=q.od||0;au.play().catch(()=>{});au._t=setTimeout(()=>au.pause(),(+b.dataset.s)*1000)},
+ stop:stopAudio,
  hideall:()=>{M().open=[];redraw()},
  slot:b=>{const m=M(),i=+b.dataset.i;m.open??=[];m.open.includes(i)?m.open=m.open.filter(x=>x!==i):m.open.push(i);redraw()},
  sharpen:()=>{const m=M();m.blur=Math.min(3,(m.blur||0)+1);redraw()},
@@ -150,9 +178,10 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey|
  if(!$('dlg').hidden){if(k==='escape')A.closeDlg();return}
  const map={arrowright:next,pagedown:next,arrowleft:prev,pageup:prev,escape:()=>$('board').classList.contains('open')?A.board():A.home(),t:A.board,f:A.full,' ':A.reveal};
  if(q?.tip==='penal'){map.g=()=>A.shot({dataset:{g:'1'}});map.m=()=>A.shot({dataset:{g:'0'}});map.u=A.undo}
+ if(q?.tip==='godina'){map.arrowup=()=>A.ystep({dataset:{d:-1}});map.arrowdown=()=>A.ystep({dataset:{d:1}})}
  if(q?.tip==='top10'&&/^[0-9]$/.test(k)){e.preventDefault();return A.slot({dataset:{i:k==='0'?9:+k-1}})}
  if(map[k]){e.preventDefault();map[k]()}});
-let tx=null,ty=0;stage.addEventListener('touchstart',e=>{const t=e.touches[0];tx=e.target.closest('svg.map,input,.top,.grid')?null:t.clientX;ty=t.clientY},{passive:true});
+let tx=null,ty=0;stage.addEventListener('touchstart',e=>{const t=e.touches[0];tx=e.target.closest('svg.map,input,.top,.grid,.pts,.wheel')?null:t.clientX;ty=t.clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)dx<0?next():prev()},{passive:true});
 stage.addEventListener('dragover',e=>{if(e.target.closest('.frame'))e.preventDefault()});
 stage.addEventListener('drop',e=>{const f=e.target.closest('.frame');const file=e.dataTransfer.files[0];if(f&&file&&file.type.startsWith('image/')){e.preventDefault();setImg(f.dataset.img,file)}});

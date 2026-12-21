@@ -49,3 +49,10 @@ Open `index.html` in a browser. No build step or server needed.
 ## Controls
 
 ← → navigate · Space reveal · T scoreboard · F fullscreen · Esc menu
+
+## Round types
+
+abcd, grid, mapa, procjena, top10, slika, cijena, penal, pointless, emoji, godina (year wheel), pjesma (song clips), info.
+Every type, its fields and how it plays are described in [.claude/skills/game-night-runde/SKILL.md](.claude/skills/game-night-runde/SKILL.md).
+
+Song clips go in `nights/N/audio/`, which is git-ignored: they stay on the presenting laptop only.
