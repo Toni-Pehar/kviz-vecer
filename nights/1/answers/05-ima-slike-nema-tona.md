@@ -10,8 +10,8 @@
 
 **5.** Moldavija
 
-**6.** ?
+**6.** Njemačka (Nico Hülkenberg)
 
-**7.** ?
+**7.** Kick Buttowski
 
-**8.** ?
+**8.** The Suite Life of Zack & Cody (Zack i Cody u hotelu)

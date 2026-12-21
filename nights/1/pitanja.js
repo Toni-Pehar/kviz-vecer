@@ -61,9 +61,9 @@ const KVIZ = {
       {tip:"slika", id:"s3", p:"Ko je ova pjevačica?", odg:"Nataša Bekvalac", slika:"img/bekvalac.jpg"},
       {tip:"slika", id:"s4", p:"Pogodi koji slikar je naslikao ovu sliku", odg:"Rembrandt (Noćna straža)", slika:"img/nocna-straza.jpg"},
       {tip:"slika", id:"s5", p:"Koje države je ovo grb?", odg:"Moldavija", slika:"img/moldavija.png"},
-      {tip:"slika", id:"s6", p:"Ispred koje države vozi ovaj vozač Formule 1?", odg:"?", slika:"img/f1-vozac.jpg"},
-      {tip:"slika", id:"s7", p:"Iz kojeg crtanog filma/serije je ovaj lik?", odg:"?", slika:"img/crtani2.png"},
-      {tip:"slika", id:"s8", p:"Iz koje serije je ova osoba?", odg:"?", slika:"img/serija.jpg"}
+      {tip:"slika", id:"s6", p:"Ispred koje države vozi ovaj vozač Formule 1?", odg:"Njemačka (Nico Hülkenberg)", slika:"img/f1-vozac.jpg"},
+      {tip:"slika", id:"s7", p:"Iz kojeg crtanog filma/serije je ovaj lik?", odg:"Kick Buttowski", slika:"img/crtani2.png"},
+      {tip:"slika", id:"s8", p:"Iz koje serije je ova osoba?", odg:"The Suite Life of Zack & Cody (Zack i Cody u hotelu)", slika:"img/serija.jpg"}
     ]},
     {naziv:"Svaštara 16", boja:"#1f9bd8", opis:"16 pojmova, 8 tačnih. Svaki pogođen nosi bod, promašaj prekida niz.", slajdovi:[
       {tip:"grid", p:"Koje od ovih država su učestvovale u Prvom svjetskom ratu?", tacni:["Kuba","Engleska","Bugarska","Francuska","Njemačka","Novi Zeland","SAD","Brazil"], netacni:["Kolumbija","Švedska","Butan","Čile","Bolivija","Argentina","Meksiko","Etiopija"]},
