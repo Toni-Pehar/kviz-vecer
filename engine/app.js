@@ -1,7 +1,9 @@
 {
 const R=KVIZ.runde, $=id=>document.getElementById(id), app=$('app'), stage=$('stage');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS='kviz-vecer-v1';
+const NAZIV=KVIZ.naziv||'Game Night';
+document.title=NAZIV;$('title').textContent=NAZIV;
+const LS='game-night:'+NAZIV; // svaka večer ima svoje sačuvane bodove
 let S;
 function blank(){return{r:-1,s:-1,marks:{},teams:[1,2,3,4].map(i=>({id:'t'+i,ime:'Tim '+i,b:0,c:BOJE_TIMOVA[i-1]}))}}
 function load(d){S=Object.assign(blank(),d||{});try{if(!d){const x=JSON.parse(localStorage.getItem(LS));if(x)S=Object.assign(blank(),x)}}catch(e){}}
@@ -13,7 +15,7 @@ const cur=()=>R[S.r]?.slajdovi[S.s];
 const inkOf=r=>r.tamno?'#1b1530':'#fff';
 
 /* ---------- images (local overrides in IndexedDB) ---------- */
-const db=(()=>{let p;const open=()=>p??=new Promise((ok,no)=>{const q=indexedDB.open('kviz-slike',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const db=(()=>{let p;const open=()=>p??=new Promise((ok,no)=>{const q=indexedDB.open('game-night-slike:'+NAZIV,1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
   const tx=(m,f)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction('s',m),q=f(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}));
   return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),set:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>null)}})();
 const urls={};
@@ -36,7 +38,7 @@ const fmt=n=>n.toLocaleString('bs-BA');
 
 /* ---------- slide renderers ---------- */
 const V={
- home(){return`<div class="slide home" style="--c:#1a1446"><h1>Kviz večer</h1><p class="tag">Klikni rundu ili pritisni → za početak</p><div class="rounds">${R.map((r,i)=>`<button class="rc" data-act="go" data-r="${i}" style="--rc:${r.boja};--ri:${inkOf(r)}"><em>${i+1}</em><span><strong>${esc(r.naziv)}</strong><br><small>${r.slajdovi.length} ${r.slajdovi.length===1?'slajd':'slajdova'}</small></span></button>`).join('')}</div><div class="bar"><button data-act="askReset">Resetuj kviz</button></div></div>`},
+ home(){return`<div class="slide home" style="--c:#1a1446"><h1>${esc(NAZIV)}</h1><p class="tag">Klikni rundu ili pritisni → za početak</p><div class="rounds">${R.map((r,i)=>`<button class="rc" data-act="go" data-r="${i}" style="--rc:${r.boja};--ri:${inkOf(r)}"><em>${i+1}</em><span><strong>${esc(r.naziv)}</strong><br><small>${r.slajdovi.length} ${r.slajdovi.length===1?'slajd':'slajdova'}</small></span></button>`).join('')}</div><div class="bar"><button data-act="askReset">Resetuj kviz</button></div></div>`},
  intro(r,i){return`<div class="slide intro"><div class="n">${i+1}</div><h1>${esc(r.naziv)}</h1><p>${esc(r.opis||'')}</p></div>`},
  abcd(q,m){const rev=m.rev,sel=m.sel||[];return`<div class="slide"><div class="q">${esc(q.p)}</div>${q.zastava&&ZASTAVE[q.zastava]?`<div class="flag">${ZASTAVE[q.zastava]}</div>`:''}<div class="abcd">${q.o.map((o,i)=>{let c='';if(sel.includes(i)||rev&&i===q.t)c=i===q.t?'ok':'bad';else if(rev)c='dim';return`<button class="opt ${c}" data-act="pick" data-i="${i}"><span>${'ABCD'[i]}</span>${esc(o)}</button>`}).join('')}</div><div class="bar"><button class="main" data-act="reveal">Otkrij odgovor</button></div></div>`},
  grid(q,m){const all=shuffled([...q.tacni.map(x=>[x,1]),...q.netacni.map(x=>[x,0])],q.p),sel=m.sel||[],found=all.filter(([x,ok])=>ok&&sel.includes(x)).length;

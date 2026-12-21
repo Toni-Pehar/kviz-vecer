@@ -3,8 +3,8 @@
 html,body{height:100%;margin:0}
 body{background:#1a1446;color:#fff;font:17px/1.4 var(--f);overflow:hidden}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--soft);color:var(--ink);font-weight:700}
-button:hover{filter:brightness(1.12)}
+button,a.btn{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--soft);color:var(--ink);font-weight:700}
+button:hover,a.btn:hover{filter:brightness(1.12)}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--c);color:var(--ink);transition:background-color .8s ease,color .5s}
 header{display:flex;align-items:center;gap:10px;padding:10px max(2vw,16px);flex-wrap:wrap}
@@ -168,3 +168,6 @@ footer{display:flex;align-items:center;gap:14px;padding:8px max(2vw,16px) 12px;f
 .board-head button{margin-left:auto}
 .board-actions{display:flex;gap:8px;flex-wrap:wrap}
 .board-note{font-size:13px;margin:0;opacity:.7}
+
+/* Link styled as a header button (back to the list of nights) */
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
