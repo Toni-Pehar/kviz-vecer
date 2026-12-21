@@ -1,4 +1,4 @@
-# Kviz večer
+# Game Night
 
 A quiz-night presenter for a projector: rounds with A/B/C/D questions, answer grids, a world-map pin round, estimates with a timer, top-10 lists, picture rounds, price guessing and penalties, plus a team scoreboard.
 
@@ -7,14 +7,28 @@ A quiz-night presenter for a projector: rounds with A/B/C/D questions, answer gr
 ## Structure
 
 ```
-index.html        page structure
-css/style.css     all styles
-js/pitanja.js     quiz content: rounds, questions, answers (edit this for a new quiz)
-js/grafike.js     SVG drawings, flags, team colours
-js/mapa.js        world map outline (generated data)
-js/app.js         presenter logic: navigation, scoreboard, timer
-img/              question images
+index.html            landing page: list of all game nights
+engine/               shared by every night
+  app.js              presenter logic: navigation, scoreboard, timer
+  style.css           presenter styles
+  pocetna.css         landing page styles
+  grafike.js          SVG drawings, flags, team colours
+  mapa.js             world map outline (generated data)
+nights/
+  1/                  Game Night #1
+    index.html        page (links to ../../engine/)
+    pitanja.js        night name, rounds, questions, answers
+    img/              question images
 ```
+
+## Adding a new night
+
+1. Copy `nights/1` to `nights/2`.
+2. In `nights/2/pitanja.js`, set `naziv: "Game Night #2"` and replace the rounds and questions.
+3. Replace the images in `nights/2/img/`.
+4. In the root `index.html`, copy the `<a class="night">` card and point it to `nights/2/index.html`.
+
+Each night keeps its own saved scores and image overrides in the browser, based on its name.
 
 ## Running locally
 
@@ -23,5 +37,3 @@ Open `index.html` in a browser. No build step or server needed.
 ## Controls
 
 ← → navigate · Space reveal · T scoreboard · F fullscreen · Esc menu
-
-Scores are saved in the browser's `localStorage`.

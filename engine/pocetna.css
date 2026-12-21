@@ -1,0 +1,15 @@
+/* Landing page: list of all game nights */
+:root{color-scheme:dark;--f:"Rubik",system-ui,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#1a1446;color:#fff;font:17px/1.4 var(--f)}
+main{max-width:1100px;margin:0 auto;padding:clamp(32px,8vh,96px) max(4vw,16px)}
+h1{font-size:clamp(48px,10vmin,120px);font-weight:900;line-height:1;margin:0;text-align:center}
+.tag{text-align:center;font-weight:700;opacity:.8;margin:14px 0 clamp(28px,6vh,56px)}
+.nights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.night{display:flex;gap:18px;align-items:center;padding:clamp(18px,3vmin,28px);border-radius:22px;background:var(--nc);color:#fff;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s,filter .15s}
+.night:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.night:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.night em{font-style:normal;font-weight:900;font-size:clamp(44px,8vmin,80px);line-height:1}
+.night strong{display:block;font-size:clamp(20px,3vmin,30px)}
+.night small{display:block;opacity:.85;font-weight:500;font-size:14px;margin-top:4px}

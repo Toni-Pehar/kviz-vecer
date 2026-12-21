@@ -13,6 +13,7 @@
    info     {naslov, tekst}
    ===================================================================== */
 const KVIZ = {
+  naziv: "Game Night #1",   // ime večeri: prikazuje se u naslovu, zaglavlju i meniju
   tajmer: 120,
   runde: [
     {naziv:"Generalna pitanja", boja:"#3d5afe", opis:"Četiri ponuđena odgovora, samo jedan je tačan.", slajdovi:[
