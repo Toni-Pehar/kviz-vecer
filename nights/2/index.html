@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Night #2</title>
+<meta name="claude:search" content="Prezenter za Game Night na projektoru: osam rundi sa pitanjima A/B/C/D, mrežom od 16 odgovora, klikom na mapu svijeta, procjenom sa tajmerom, top 10 listama, slikama, pogađanjem cijena i penalima. Svaka runda ima svoju jarku boju i blage prelaze, a tabela timova vodi bodove. Liči na TV kviz ili pub quiz prezentaciju.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../engine/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <b id="title">Game Night #2</b><span id="chip">Početak</span>
+    <nav>
+      <a class="btn" href="../../index.html" title="Sve Game Night večeri">← Sve večeri</a>
+      <button id="bMenu" data-act="home">Meni</button>
+      <button id="bBoard" data-act="board">Tabela<span class="k"> (T)</span></button>
+      <button id="bFull" data-act="full">Cijeli ekran<span class="k"> (F)</span></button>
+      <button id="bPrev" data-act="prev" aria-label="Nazad">◀</button>
+      <button id="bNext" data-act="next" aria-label="Naprijed">▶</button>
+    </nav>
+  </header>
+  <main id="stage"></main>
+  <footer><div id="dots"></div><span id="hint">← → kretanje · Space otkrij · T tabela · F cijeli ekran · Esc meni</span></footer>
+</div>
+<div id="wipe"></div>
+<aside id="board" aria-label="Tabela timova">
+  <div class="board-head"><h2>Tabela</h2><button data-act="board">Zatvori</button></div>
+  <div id="teams"></div>
+  <div class="board-actions"><button data-act="addTeam">+ Dodaj tim</button><button data-act="resetScores">Bodovi na 0</button><button data-act="results">Prikaži rezultate</button></div>
+  <p class="board-note">Bodovi se čuvaju u ovom pregledniku. Penali dodaju 2 boda za svaki gol automatski.</p>
+</aside>
+<div id="dlg" hidden><div class="dbox" role="dialog" aria-labelledby="dlgT"><h2 id="dlgT">Resetovati kviz?</h2><p>Svi otkriveni odgovori, pinovi na mapi, procjene cijena i penali se brišu.</p><div class="dbtns"><button class="main" data-act="resetSoft">Sakrij odgovore i stavi bodove na 0</button><button data-act="resetAll">Resetuj sve, i imena i boje timova</button><button data-act="closeDlg">Odustani</button></div></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script src="pitanja.js"></script>
+<script src="../../engine/grafike.js"></script>
+<script src="../../engine/mapa.js"></script>
+<script src="../../engine/app.js"></script>
+</body>
+</html>

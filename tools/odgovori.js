@@ -24,6 +24,10 @@ const fmt = {
   top10: (q, n) => `**${n}.**\n\n${q.stavke.map((s, i) => `${i + 1}. ${s}`).join('\n')}`,
   slika: (q, n) => `**${n}.** ${q.odg}`,
   cijena: (q, n) => `**${n}.** ${q.naziv}: **${km(q.cijena)}**`,
+  pointless: (q, n) => `**${n}.**\n\n${q.odgovori.map(([x, s], i) => `${i + 1}. ${x} · **${s === 0 ? 'POINTLESS' : s}**`).join('\n')}`,
+  emoji: (q, n) => `**${n}.** ${q.e} ${q.odg}`,
+  godina: (q, n) => `**${n}.** ${q.god}`,
+  pjesma: (q, n) => `**${n}.** ${q.izvodjac}: ${q.naslov}`,
   penal: q => q.pitanja.map((p, i) => `**${i + 1}.** ${p.odg}`).join('\n\n'),
 };
 
