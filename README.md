@@ -19,6 +19,8 @@ nights/
     index.html        page (links to ../../engine/)
     pitanja.js        night name, rounds, questions, answers
     img/              question images
+    answers/          answer sheet per round (generated)
+tools/odgovori.js     generates answers/ from pitanja.js
 ```
 
 ## Adding a new night
@@ -28,7 +30,17 @@ nights/
 3. Replace the images in `nights/2/img/`.
 4. In the root `index.html`, copy the `<a class="night">` card and point it to `nights/2/index.html`.
 
+5. Generate the answer sheets (see below).
+
 Each night keeps its own saved scores and image overrides in the browser, based on its name.
+
+## Answer sheets
+
+`nights/N/answers/` has one Markdown file per round with just the answers, handy on a phone during the quiz. They are generated from `pitanja.js`, so regenerate them after changing questions:
+
+```
+node tools/odgovori.js 1
+```
 
 ## Running locally
 
