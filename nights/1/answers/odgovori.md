@@ -94,29 +94,29 @@
 
 **2.**
 
-1. Miralem Pjanić · 5,44 mil.
-2. Elvisa Dedić · 5,23 mil.
-3. Edin Džeko · 2,57 mil.
-4. Seka Aleksić · 2,36 mil.
-5. Erko Jun · 1,4 mil.
-6. Sabrina Tubić · 1,04 mil.
-7. Anja Bla · 1,02 mil.
-8. Sead Kolašinac · 1,02 mil.
-9. Maya Berović · 967 hilj.
-10. Jala Brat · 877 hilj.
+1. Miralem Pjanić · 5,3 mil.
+2. Edin Džeko · 2,5 mil.
+3. Sead Kolašinac · 1 mil.
+4. Kerim Alajbegović · 511 hilj.
+5. Tarik Muharemović · 414 hilj.
+6. Amar Dedić · 313 hilj.
+7. Esmir Bajraktarević · 268 hilj.
+8. Rade Krunić · 263 hilj.
+9. Asmir Begović · 248 hilj.
+10. Amir Hadžiahmetović · 209 hilj.
 
 **3.**
 
-1. Breaking Bad · 2,72 mil.
-2. Game of Thrones · 2,69 mil.
-3. Stranger Things · 1,76 mil.
-4. The Walking Dead · 1,23 mil.
-5. Friends · 1,22 mil.
-6. Sherlock · 1,11 mil.
-7. Chernobyl · 1,08 mil.
-8. The Boys · 1,04 mil.
-9. Dexter · 0,97 mil.
-10. The Big Bang Theory · 0,95 mil.
+1. Breaking Bad · 9,32
+2. Game of Thrones · 8,85
+3. Chernobyl · 8,60
+4. The Sopranos · 8,50
+5. Band of Brothers · 8,48
+6. The Wire · 8,47
+7. Better Call Saul · 8,41
+8. Stranger Things · 8,37
+9. Sherlock · 8,32
+10. Peaky Blinders · 8,22
 
 ---
 
