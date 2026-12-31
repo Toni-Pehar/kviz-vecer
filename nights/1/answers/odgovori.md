@@ -107,16 +107,16 @@
 
 **3.**
 
-1. Breaking Bad · 2,72 mil.
-2. Game of Thrones · 2,69 mil.
-3. Stranger Things · 1,76 mil.
-4. The Walking Dead · 1,23 mil.
-5. Friends · 1,22 mil.
-6. Sherlock · 1,11 mil.
-7. Chernobyl · 1,08 mil.
-8. The Boys · 1,04 mil.
-9. Dexter · 0,97 mil.
-10. The Big Bang Theory · 0,95 mil.
+1. Breaking Bad · 9,32
+2. Game of Thrones · 8,85
+3. Chernobyl · 8,60
+4. The Sopranos · 8,50
+5. Band of Brothers · 8,48
+6. The Wire · 8,47
+7. Better Call Saul · 8,41
+8. Stranger Things · 8,37
+9. Sherlock · 8,32
+10. Peaky Blinders · 8,22
 
 ---
 
