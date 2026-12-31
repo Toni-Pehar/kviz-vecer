@@ -52,7 +52,7 @@ const KVIZ = {
     ]},
     {naziv:"Top 10", boja:"#d6249f", opis:"Nabrojte što više stavki sa liste. Svaka pogođena otvara polje na tabli.", slajdovi:[
       {tip:"top10", p:"Najveće države svijeta po površini", stavke:["Rusija","Kanada","SAD","Kina","Brazil","Australija","Indija","Argentina","Kazahstan","Alžir"], izvor:"CIA World Factbook (redoslijed SAD/Kina zavisi od izvora)"},
-      {tip:"top10", p:"Najpraćeniji Bosanci i Hercegovci na Instagramu", stavke:["Miralem Pjanić · 5,44 mil.","Elvisa Dedić · 5,23 mil.","Edin Džeko · 2,57 mil.","Seka Aleksić · 2,36 mil.","Erko Jun · 1,4 mil.","Sabrina Tubić · 1,04 mil.","Anja Bla · 1,02 mil.","Sead Kolašinac · 1,02 mil.","Maya Berović · 967 hilj.","Jala Brat · 877 hilj."], izvor:"HypeAuditor/Heepsy, septembar–decembar 2026. Brojevi mogu odstupati nekoliko posto"},
+      {tip:"top10", p:"Najpraćeniji bh. fudbaleri na Instagramu", stavke:["Miralem Pjanić · 5,3 mil.","Edin Džeko · 2,5 mil.","Sead Kolašinac · 1 mil.","Kerim Alajbegović · 511 hilj.","Tarik Muharemović · 414 hilj.","Amar Dedić · 313 hilj.","Esmir Bajraktarević · 268 hilj.","Rade Krunić · 263 hilj.","Asmir Begović · 248 hilj.","Amir Hadžiahmetović · 209 hilj."], izvor:"Instagram, 31.12.2026"},
       {tip:"top10", p:"Najpopularnije TV serije na IMDb-u (po broju glasova)", stavke:["Breaking Bad · 2,72 mil.","Game of Thrones · 2,69 mil.","Stranger Things · 1,76 mil.","The Walking Dead · 1,23 mil.","Friends · 1,22 mil.","Sherlock · 1,11 mil.","Chernobyl · 1,08 mil.","The Boys · 1,04 mil.","Dexter · 0,97 mil.","The Big Bang Theory · 0,95 mil."], izvor:"IMDb, broj glasova korisnika (IMDb datasets, decembar 2026)"}
     ]},
     {naziv:"Ima slike, nema tona", boja:"#7c3aed", opis:"Prepoznajte osobu, lik ili mjesto sa slike.", slajdovi:[
